@@ -1,0 +1,37 @@
+# Monitor Input Switcher — Settings
+# ===================================
+# Place this file in the same directory as monitor_switch_tray.py
+
+nvapi:
+  write_exe: "writeValueToDisplay.exe"   # relative to script dir
+
+monitors:
+  indices: [0, 1]   # display indices (run "mstsc.exe /l" to verify)
+
+  # LG UltraGear I2C commands — (value, command_code, register)
+  hdmi_cmd: ["0x90", "0xF4", "0x50"]
+  dp_cmd:   ["0xD0", "0xF4", "0x50"]
+
+  # F4 register values that identify each input (decimal)
+  f4_values_hdmi: [144]        # 0x90
+  f4_values_dp:   [208, 6]     # 0xD0 = 208; 6 seen in ControlMyMonitor
+
+  poll_interval: 5   # seconds between monitor state polls
+
+usb:
+  enabled: true
+
+  # Delay before switching after a USB event (seconds)
+  # Helps avoid flapping during dock settle-in
+  switch_delay: 0.2
+
+  # Input to activate when a trigger device connects/disconnects
+  connect_input:    "dp"     # desktop
+  disconnect_input: "hdmi"   # laptop
+
+  # Device ID fragments to watch for.
+  # Match by: full ID, "VID_XXXX&PID_YYYY", "VID_XXXX", or partial friendly name.
+  # Run with --list-usb to see what's connected.
+  trigger_devices:
+    - name: "VID_05E3&PID_0610"
+      count: 3 # Look for X instances of this device name
