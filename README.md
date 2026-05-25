@@ -6,7 +6,7 @@ Built to act as a software KVM to automatically switch between my HDMI (laptop) 
 
 Powershell scripts are for my own env, using uv.
 
-Huge thanks to kaleb422 for this app to issue commands to my displays, which do not work with ControlMyMonitor
+Huge thanks to kaleb422 for the app (writeValueToDisplay.exe) to issue commands to my displays, which do not work with ControlMyMonitor.
 https://github.com/kaleb422/NVapi-write-value-to-monitor
 
 ## Features
